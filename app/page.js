@@ -98,6 +98,37 @@ export default function Home() {
         </p>
         <h3>Thinking About Selling?</h3>
         <p>Let's talk about your options.</p>
+            
+<div style={{
+  display: "flex",
+  justifyContent: "center",
+  flexWrap: "wrap",
+  gap: "15px",
+  marginTop: "30px"
+}}>
+  <a href="#contact" style={{
+    background: "white",
+    color: "#142c49",
+    padding: "16px 25px",
+    borderRadius: "6px",
+    textDecoration: "none",
+    fontWeight: "bold"
+  }}>
+    What's My Home Worth?
+  </a>
+  <a href="#cash-offer" style={{
+    background: "#142c49",
+    color: "white",
+    padding: "16px 25px",
+    border: "2px solid white",
+    borderRadius: "6px",
+    textDecoration: "none",
+    fontWeight: "bold"
+  }}>
+    Get a Cash Offer
+  </a>
+</div>
+
       </section>
 
       <section id="sell" style={{ padding: "65px 8%" }}>
