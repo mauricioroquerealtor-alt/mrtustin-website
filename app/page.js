@@ -76,14 +76,19 @@ export default function Home() {
         </nav>
       </header>
 
-      <section
-        style={{
-          background: navy,
-          color: "white",
-          padding: "100px 8%",
-          textAlign: "center",
-        }}
-      >
+<section
+  style={{
+    backgroundImage:
+      'linear-gradient(rgba(20,44,73,0.55), rgba(20,44,73,0.55)), url("/ChatGPT%20Image%20Nov%2015%2C%202026%2C%2012_21_04%20AM.png")',
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    color: "white",
+    padding: "140px 8%",
+    textAlign: "center",
+  }}
+>
+
+      
         <h1 style={{ fontSize: "clamp(30px, 5vw, 48px)" }}>
           Your Home. Your Equity. Your Next Chapter.
         </h1>
