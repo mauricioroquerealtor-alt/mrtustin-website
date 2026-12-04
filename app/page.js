@@ -84,7 +84,7 @@ export default function Home() {
       <header className="header">
         <a href="/" className="brand">
           <img
-            src="/mr-tustin-logo-original.webp"
+            src="/mr-tustin-logo-original.png"
             alt="Mr. Tustin Real Estate"
           />
         </a>
@@ -389,7 +389,7 @@ export default function Home() {
           <div>
             <img
               className="footer-logo"
-              src="/mr-tustin-logo-white-on-transparent.webp"
+              src="/mr-tustin-logo-white-on-transparent.png"
               alt="Mr. Tustin Real Estate"
             />
             <p>People. Homes. Community.</p>
