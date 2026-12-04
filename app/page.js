@@ -106,7 +106,7 @@ export default function Home() {
   gap: "15px",
   marginTop: "30px"
 }}>
-  <a href="#contact" style={{
+  <a href="/home-valuation" style={{
     background: "white",
     color: "#142c49",
     padding: "16px 25px",
