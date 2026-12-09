@@ -173,6 +173,25 @@ export default function Home() {
         <div className="service-grid">
           {services.map((service) => (
             <article className="service-card" key={service.number}>
+  <img
+    src={{
+      "01": "/home-preparation.webp",
+      "02": "/property-marketing.webp",
+      "03": "/home-selling.webp",
+      "04": "/investment-properties.webp",
+      "05": "/property-marketing.webp",
+      "06": "/ChatGPT%20Image%20Nov%2015%2C%202026%2C%2012_21_04%20AM.png"
+    }[service.number]}
+    alt={service.title}
+    style={{
+      width: "100%",
+      height: "220px",
+      objectFit: "cover",
+      borderRadius: "5px",
+      marginBottom: "20px",
+      display: "block"
+    }}
+  />
               <span className="service-number">
                 {service.number}
               </span>
@@ -317,6 +336,16 @@ export default function Home() {
 
       <section id="community" className="community-section">
         <div className="community-content">
+  <img
+    src="/community-garage-sale.webp"
+    alt="Past Tustin Meadows Community Garage Sale organized by Mr. Tustin Real Estate"
+    style={{
+      width: "100%",
+      height: "auto",
+      borderRadius: "8px",
+      marginBottom: "30px"
+    }}
+  />
           <span className="eyebrow light">
             PEOPLE. HOMES. COMMUNITY.
           </span>
