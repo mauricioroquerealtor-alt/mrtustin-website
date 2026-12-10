@@ -356,10 +356,10 @@ export default function Home() {
         </div>
         <div className="community-gallery">
           {[
-            ["/community-fourth-of-july.webp", "Fourth of July Celebrations"],
-            ["/community-parade.webp", "Neighborhood Parade"],
+            ["/community-fourth-of-july.jpeg", "Fourth of July Celebrations"],
+            ["/community-parade.jpeg", "Neighborhood Parade"],
             ["/community-garage-sale.webp", "Community Garage Sales"],
-            ["/community-volunteering.webp", "Giving Back to Our Community"]
+            ["/community-volunteering.jpeg", "Giving Back to Our Community"]
           ].map(([src, caption]) => (
             <figure key={src}>
               <img src={src} alt={caption} loading="lazy" />
