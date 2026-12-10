@@ -518,7 +518,7 @@ export default function Home() {
 
         nav a {
           color: var(--navy);
-          font-size: 13px;
+          font-size: 15px;
           font-weight: 600;
           white-space: nowrap;
         }
@@ -588,7 +588,7 @@ export default function Home() {
         .eyebrow {
           display: inline-block;
           color: var(--red);
-          font-size: 12px;
+          font-size: 14px;
           letter-spacing: 3px;
           font-weight: 800;
           margin-bottom: 16px;
@@ -826,7 +826,7 @@ export default function Home() {
 
         .small-label {
           color: var(--red);
-          font-size: 12px;
+          font-size: 14px;
           letter-spacing: 3px;
           font-weight: 800;
         }
