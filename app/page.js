@@ -1223,6 +1223,125 @@ export default function Home() {
     grid-template-columns: 1fr;
   }
 }
+/* Buy, Sell and Invest redesign */
+
+.website #search {
+  max-width: none;
+  background: #f8f3eb;
+  padding: 85px 6%;
+}
+
+.website #search .eyebrow {
+  font-size: 20px;
+  color: #8b4935;
+  letter-spacing: 2px;
+}
+
+.website #search .section-heading h2 {
+  font-size: clamp(36px, 4vw, 54px);
+}
+
+.website .opportunity-grid {
+  max-width: 1400px;
+  margin: auto;
+  gap: 28px;
+}
+
+.website .opportunity-card {
+  --accent: #245d78;
+  --surface: #eaf4fa;
+  background: var(--surface);
+  padding: 0 28px 30px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(20,44,73,.12);
+  display: flex;
+  flex-direction: column;
+  transition: transform .25s;
+}
+
+.website .opportunity-card:hover {
+  transform: translateY(-6px);
+}
+
+.website .opportunity-card:nth-child(2) {
+  --accent: #994b32;
+  --surface: #faeee4;
+}
+
+.website .opportunity-card:nth-child(3) {
+  --accent: #35634c;
+  --surface: #e9f1e7;
+}
+
+.website .opportunity-card::before {
+  content: "";
+  display: block;
+  height: 260px;
+  margin: 0 -28px 25px;
+  background-position: center;
+  background-size: cover;
+}
+
+.website .opportunity-card:nth-child(1)::before {
+  background-image: url('/home-buying.webp');
+}
+
+.website .opportunity-card:nth-child(2)::before {
+  background-image: url('/home-selling.webp');
+}
+
+.website .opportunity-card:nth-child(3)::before {
+  background-image: url('/investment-properties.webp');
+}
+
+.website .opportunity-card .small-label {
+  color: var(--accent);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.website .opportunity-card h3 {
+  font-size: 30px;
+  line-height: 1.2;
+  margin: 14px 0;
+}
+
+.website .opportunity-card p {
+  font-size: 20px;
+  color: #34434b;
+  line-height: 1.6;
+  flex-grow: 1;
+}
+
+.website .opportunity-card a {
+  display: block;
+  background: var(--accent);
+  color: white;
+  padding: 16px 20px;
+  border-radius: 9px;
+  font-size: 18px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+@media (max-width: 950px) {
+  .website .opportunity-grid {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 700px) {
+  .website #search {
+    padding: 55px 5%;
+  }
+
+  .website .opportunity-card::before {
+    height: 230px;
+  }
+}
       `}</style>
     </main>
   );
