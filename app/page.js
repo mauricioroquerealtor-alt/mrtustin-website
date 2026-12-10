@@ -179,7 +179,7 @@ export default function Home() {
       "02": "/property-marketing.webp",
       "03": "/home-selling.webp",
       "04": "/investment-properties.webp",
-      "05": "/property-marketing.webp",
+      "05": "/home-buying.webp",
       "06": "/ChatGPT%20Image%20Nov%2015%2C%202026%2C%2012_21_04%20AM.png"
     }[service.number]}
     alt={service.title}
@@ -234,17 +234,15 @@ export default function Home() {
 
             <p>
               My wife, Princess, and I are raising our family
-              right here in Tustin. Our kids attend local
-              schools, we spend time at our neighborhood
+              right here in Tustin. We spend time at our neighborhood
               parks, and we enjoy being involved in our
               community.
             </p>
 
             <p>
-              From volunteering at school to organizing
-              neighborhood garage sales and sharing monthly
-              calendars of local events, I genuinely enjoy
-              connecting with our neighbors.
+              From volunteering at church and school to sponsoring and
+              participating in neighborhood events, I enjoy connecting
+              with our neighbors and giving back to the community.
             </p>
 
             <p>
@@ -253,7 +251,9 @@ export default function Home() {
               I worked as a bankruptcy paralegal. In 2019,
               I began investing in real estate, expanding
               my experience into multifamily and apartment
-              buildings across multiple states.
+              buildings across multiple states. I have also had the opportunity
+              to speak at a national multifamily real estate conference,
+              sharing my experience with other investors.
             </p>
 
             <blockquote>
@@ -265,6 +265,16 @@ export default function Home() {
               Let's Get to Know Each Other
             </a>
           </div>
+        </div>
+        <div className="story-grid">
+          <figure className="story-card family-photo">
+            <img src="/mauricio-family.webp" alt="Mauricio with his family" loading="lazy" />
+            <figcaption><strong>Family Comes First</strong><p>My wife, Princess, and our two children are the reason Tustin means so much to me.</p></figcaption>
+          </figure>
+          <figure className="story-card">
+            <img src="/mauricio-conference.webp" alt="Mauricio speaking at a multifamily real estate conference" loading="lazy" />
+            <figcaption><strong>Experience Beyond Residential Real Estate</strong><p>Sharing my real estate investment experience at a national multifamily conference.</p></figcaption>
+          </figure>
         </div>
       </section>
 
@@ -336,31 +346,26 @@ export default function Home() {
 
       <section id="community" className="community-section">
         <div className="community-content">
-  <img
-    src="/community-garage-sale.webp"
-    alt="Past Tustin Meadows Community Garage Sale organized by Mr. Tustin Real Estate"
-    style={{
-      width: "100%",
-      height: "auto",
-      borderRadius: "8px",
-      marginBottom: "30px"
-    }}
-  />
-          <span className="eyebrow light">
-            PEOPLE. HOMES. COMMUNITY.
-          </span>
-          <h2>Discover Tustin</h2>
-          <p>
-            From Old Town Tustin to our beautiful
-            residential neighborhoods, local parks and
-            community events, there's so much to love
-            about calling Tustin home.
-          </p>
+          <span className="eyebrow light">PEOPLE. HOMES. COMMUNITY.</span>
+          <h2>More Than a Place to Live.</h2>
+          <p>Tustin is where my family calls home. Being part of this community means more to me than selling real estate. I enjoy sponsoring and participating in neighborhood events, meeting our neighbors and giving back.</p>
+          <p>From community garage sales and Fourth of July celebrations to ice cream socials, pancake breakfasts, volunteering and sharing monthly calendars of local events, there are so many ways to stay connected.</p>
           <div className="community-tags">
-            <span>Neighborhoods</span>
-            <span>Local Events</span>
-            <span>Community Life</span>
+            <span>Community Garage Sales</span><span>Fourth of July</span><span>Ice Cream Socials</span><span>Pancake Breakfasts</span><span>Volunteering</span><span>Local Events</span>
           </div>
+        </div>
+        <div className="community-gallery">
+          {[
+            ["/community-fourth-of-july.webp", "Fourth of July Celebrations"],
+            ["/community-parade.webp", "Neighborhood Parade"],
+            ["/community-garage-sale.webp", "Community Garage Sales"],
+            ["/community-volunteering.webp", "Giving Back to Our Community"]
+          ].map(([src, caption]) => (
+            <figure key={src}>
+              <img src={src} alt={caption} loading="lazy" />
+              <figcaption>{caption}</figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 
@@ -1060,6 +1065,52 @@ export default function Home() {
           .actions .button {
             width: 100%;
           }
+        }
+
+        .story-grid, .community-gallery {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 24px;
+          max-width: 1250px;
+          margin: 45px auto 0;
+        }
+        .story-card, .community-gallery figure {
+          margin: 0;
+          overflow: hidden;
+          border-radius: 8px;
+          background: white;
+          color: var(--navy);
+          box-shadow: 0 8px 25px rgba(20,44,73,.09);
+        }
+        .story-card img, .community-gallery img {
+          display: block;
+          width: 100%;
+          height: 340px;
+          object-fit: cover;
+        }
+        .story-card.family-photo img {
+          object-fit: contain;
+          background: #e3e9f0;
+        }
+        .story-card figcaption, .community-gallery figcaption {
+          padding: 20px;
+          font-size: 17px;
+          font-weight: 700;
+        }
+        .story-card figcaption p {
+          font-size: 15px;
+          font-weight: 400;
+          color: var(--muted);
+          margin: 8px 0 0;
+        }
+        .community-content { max-width: 850px; margin: auto; text-align: center; }
+        .community-tags { justify-content: center; }
+        .community-gallery img { height: 280px; }
+        .community-gallery figure:last-child img { object-fit: contain; background: #e3e9f0; }
+        @media (max-width: 700px) {
+          .story-grid, .community-gallery { grid-template-columns: 1fr; }
+          .story-card img { height: 300px; }
+          .community-gallery img { height: 250px; }
         }
       `}</style>
     </main>
