@@ -1112,6 +1112,117 @@ export default function Home() {
           .story-card img { height: 300px; }
           .community-gallery img { height: 250px; }
         }
+        /* Typography and readability improvements */
+
+.website {
+  font-size: 20px;
+  --muted: #34465b;
+}
+
+.website nav {
+  gap: 22px;
+}
+
+.website nav a {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.website .button {
+  font-size: 20px;
+  padding: 17px 26px;
+  font-weight: 700;
+}
+
+.website .credentials span {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.website .eyebrow,
+.website .small-label {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.website .hero .hero-description,
+.website .section-heading p,
+.website .service-card p,
+.website .about-content p,
+.website .cash-section p,
+.website .opportunity-card p,
+.website .commitment-grid p,
+.website .community-content p {
+  font-size: 20px;
+  line-height: 1.7;
+}
+
+.website .service-card li {
+  font-size: 18px;
+}
+
+.website .opportunity-card a,
+.website .community-tags span {
+  font-size: 18px;
+}
+
+.website .contact-section p {
+  font-size: 22px;
+}
+
+.website footer h4 {
+  font-size: 20px;
+}
+
+.website footer p,
+.website footer a {
+  font-size: 18px;
+  color: #e1e8f1;
+  overflow-wrap: anywhere;
+}
+
+.website .footer-bottom {
+  font-size: 15px;
+}
+
+@media (max-width: 1400px) {
+  .website .header {
+    flex-wrap: wrap;
+  }
+
+  .website nav {
+    order: 3;
+    width: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .website nav {
+    gap: 12px 16px;
+  }
+
+  .website nav a {
+    font-size: 16px;
+  }
+
+  .website .header .button {
+    font-size: 15px;
+    padding: 12px;
+  }
+
+  .website .button {
+    font-size: 18px;
+  }
+
+  .website .credentials span {
+    font-size: 16px;
+  }
+
+  .website .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
       `}</style>
     </main>
   );
