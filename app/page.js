@@ -1,4 +1,8 @@
 
+
+
+
+
 const services = [
   {
     number: "01",
@@ -84,7 +88,7 @@ export default function Home() {
       <header className="header">
         <a href="/" className="brand">
           <img
-            src="/mr-tustin-logo-original.png"
+            src="/mr-tustin-logo-white-on-transparent.png"
             alt="Mr. Tustin Real Estate"
           />
         </a>
@@ -99,8 +103,8 @@ export default function Home() {
           <a href="#contact">Contact</a>
         </nav>
 
-        <a href="#cash-offer" className="button red">
-          Get a Cash Offer
+        <a href="/home-valuation" className="button red">
+          What’s My Home Worth?
         </a>
       </header>
 
@@ -132,8 +136,8 @@ export default function Home() {
               What's My Home Worth?
             </a>
 
-            <a href="#cash-offer" className="button outline">
-              Get a Cash Offer
+            <a href="#search" className="button outline">
+              Search Homes
             </a>
           </div>
         </div>
@@ -158,6 +162,49 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="search" className="section">
+        <div className="section-heading">
+          <span className="eyebrow">FIND YOUR NEXT HOME</span>
+          <h2>Real Estate Opportunities</h2>
+          <p>
+            Whether you're buying, selling or investing,
+            we're here to help.
+          </p>
+        </div>
+
+        <div className="opportunity-grid">
+          <article className="opportunity-card">
+            <span className="small-label">BUY</span>
+            <h3>Find Your Next Home</h3>
+            <p>
+              Explore homes in Tustin, Orange County
+              and throughout California. Contact me for current listings while our online MLS search is being prepared.
+            </p>
+            <a href="#contact">Ask about available homes →</a>
+          </article>
+
+          <article className="opportunity-card">
+            <span className="small-label">SELL</span>
+            <h3>Discover Your Home's Value</h3>
+            <p>
+              Understand your home's potential market value
+              and explore your selling options.
+            </p>
+            <a href="/home-valuation">Get a home valuation →</a>
+          </article>
+
+          <article id="multifamily" className="opportunity-card">
+            <span className="small-label">INVEST</span>
+            <h3>Build Your Real Estate Portfolio</h3>
+            <p>
+              Residential investment properties,
+              multifamily and apartment building opportunities.
+            </p>
+            <a href="#contact">Discuss investment opportunities →</a>
+          </article>
+        </div>
+      </section>
+
       <section id="sell" className="section">
         <div className="section-heading">
           <span className="eyebrow">WHAT WE DO</span>
@@ -173,25 +220,9 @@ export default function Home() {
         <div className="service-grid">
           {services.map((service) => (
             <article className="service-card" key={service.number}>
-  <img
-    src={{
-      "01": "/home-preparation.webp",
-      "02": "/property-marketing.webp",
-      "03": "/home-selling.webp",
-      "04": "/investment-properties.webp",
-      "05": "/home-buying.webp",
-      "06": "/ChatGPT%20Image%20Nov%2015%2C%202026%2C%2012_21_04%20AM.png"
-    }[service.number]}
-    alt={service.title}
-    style={{
-      width: "100%",
-      height: "220px",
-      objectFit: "cover",
-      borderRadius: "5px",
-      marginBottom: "20px",
-      display: "block"
-    }}
-  />
+  {["01", "02"].includes(service.number) && (
+                <img className="service-photo" src={service.number === "01" ? "/home-preparation.webp" : "/property-marketing.webp"} alt={service.title} loading="lazy" />
+              )}
               <span className="service-number">
                 {service.number}
               </span>
@@ -278,72 +309,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="cash-offer" className="cash-section">
-        <div>
-          <span className="eyebrow light">
-            MORE OPTIONS FOR HOMEOWNERS
-          </span>
-          <h2>Thinking About Selling As-Is?</h2>
-          <p>
-            Not every homeowner wants to make repairs,
-            prepare their home for showings or go through
-            a traditional sale.
-          </p>
-          <p>
-            Explore your cash offer options and compare them
-            with what your home could sell for on the open
-            market. We'll help you understand the differences
-            so you can make the right decision for your situation.
-          </p>
-          <a href="#contact" className="button red">
-            Explore My Cash Offer Options
-          </a>
-        </div>
-      </section>
-
-      <section id="search" className="section">
-        <div className="section-heading">
-          <span className="eyebrow">FIND YOUR NEXT HOME</span>
-          <h2>Real Estate Opportunities</h2>
-          <p>
-            Whether you're buying, selling or investing,
-            we're here to help.
-          </p>
-        </div>
-
-        <div className="opportunity-grid">
-          <article className="opportunity-card">
-            <span className="small-label">BUY</span>
-            <h3>Find Your Next Home</h3>
-            <p>
-              Explore homes in Tustin, Orange County
-              and throughout California.
-            </p>
-            <a href="#contact">Start your home search →</a>
-          </article>
-
-          <article className="opportunity-card">
-            <span className="small-label">SELL</span>
-            <h3>Discover Your Home's Value</h3>
-            <p>
-              Understand your home's potential market value
-              and explore your selling options.
-            </p>
-            <a href="/home-valuation">Get a home valuation →</a>
-          </article>
-
-          <article id="multifamily" className="opportunity-card">
-            <span className="small-label">INVEST</span>
-            <h3>Build Your Real Estate Portfolio</h3>
-            <p>
-              Residential investment properties,
-              multifamily and apartment building opportunities.
-            </p>
-            <a href="#contact">Discuss investment opportunities →</a>
-          </article>
-        </div>
-      </section>
-
       <section id="community" className="community-section">
         <div className="community-content">
           <span className="eyebrow light">PEOPLE. HOMES. COMMUNITY.</span>
@@ -366,6 +331,32 @@ export default function Home() {
               <figcaption>{caption}</figcaption>
             </figure>
           ))}
+        </div>
+      </section>
+
+      <section id="cash-offer" className="cash-section">
+        <div>
+          <span className="eyebrow light">
+            MORE OPTIONS FOR HOMEOWNERS
+          </span>
+          <h2>Thinking About Selling As-Is?</h2>
+          <p>
+            Not every homeowner wants to make repairs,
+            prepare their home for showings or go through
+            a traditional sale.
+          </p>
+          <p>
+            Explore your cash offer options and compare them
+            with what your home could sell for on the open
+            market. We'll help you understand the differences
+            so you can make the right decision for your situation.
+          </p>
+          <div className="cash-benefits">
+            <span>Fixer-uppers and as-is homes</span><span>Rental and investment properties</span><span>Inherited homes</span><span>Skip public showings and open houses</span><span>No need to renovate before selling</span><span>Privacy and flexible closing options</span>
+          </div>
+          <a href="#contact" className="button outline">
+            Explore My Cash Offer Options
+          </a>
         </div>
       </section>
 
@@ -462,887 +453,24 @@ export default function Home() {
       </footer>
 
       <style>{`
-        * {
-          box-sizing: border-box;
-        }
 
-        html {
-          scroll-behavior: smooth;
-        }
-
-        .website {
-          --navy: #142c49;
-          --red: #ed1c24;
-          --gray: #f2f5f8;
-          --muted: #536477;
-          font-family: Arial, Helvetica, sans-serif;
-          color: var(--navy);
-          background: white;
-          line-height: 1.65;
-        }
-
-        .website a {
-          text-decoration: none;
-        }
-
-        .website section {
-          scroll-margin-top: 110px;
-        }
-
-        .header {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 24px;
-          padding: 18px 4%;
-          background: white;
-          border-bottom: 1px solid #e5e9ee;
-          position: sticky;
-          top: 0;
-          z-index: 20;
-        }
-
-        .brand img {
-          display: block;
-          width: 180px;
-          height: auto;
-        }
-
-        nav {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          flex-wrap: wrap;
-          gap: 20px;
-        }
-
-        nav a {
-          color: var(--navy);
-          font-size: 15px;
-          font-weight: 600;
-          white-space: nowrap;
-        }
-
-        nav a:hover {
-          color: var(--red);
-        }
-
-        .button {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          padding: 15px 24px;
-          border-radius: 5px;
-          font-weight: 700;
-          font-size: 14px;
-          text-align: center;
-          transition: transform .2s, opacity .2s;
-        }
-
-        .button:hover {
-          transform: translateY(-2px);
-          opacity: .9;
-        }
-
-        .red {
-          background: var(--red);
-          color: white;
-        }
-
-        .navy {
-          background: var(--navy);
-          color: white;
-        }
-
-        .white {
-          background: white;
-          color: var(--navy);
-        }
-
-        .outline {
-          border: 1px solid white;
-          color: white;
-          background: transparent;
-        }
-
-        .hero {
-          min-height: 680px;
-          display: flex;
-          align-items: center;
-          padding: 100px 8%;
-          color: white;
-          background:
-            linear-gradient(
-              90deg,
-              rgba(12, 29, 49, .92),
-              rgba(12, 29, 49, .35)
-            ),
-            url('/ChatGPT%20Image%20Nov%2015%2C%202026%2C%2012_21_04%20AM.png')
-            center / cover no-repeat;
-        }
-
-        .hero-content {
-          max-width: 800px;
-        }
-
-        .eyebrow {
-          display: inline-block;
-          color: var(--red);
-          font-size: 14px;
-          letter-spacing: 3px;
-          font-weight: 800;
-          margin-bottom: 16px;
-        }
-
-        .light {
-          color: #e1e8f1;
-        }
-
-        .hero h1 {
-          font-size: clamp(46px, 6vw, 84px);
-          line-height: 1.06;
-          letter-spacing: -2px;
-          margin: 12px 0 24px;
-          font-weight: 800;
-        }
-
-        .hero p {
-          font-size: 22px;
-          max-width: 650px;
-          margin: 0 0 15px;
-        }
-
-        .hero .hero-description {
-          font-size: 17px;
-          color: #e1e8f1;
-          max-width: 550px;
-        }
-
-        .actions {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 14px;
-          margin-top: 32px;
-        }
-
-        .credentials {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          background: var(--gray);
-          padding: 35px 5%;
-          text-align: center;
-        }
-
-        .credentials > div {
-          padding: 10px 20px;
-          border-right: 1px solid #d5dce4;
-        }
-
-        .credentials > div:last-child {
-          border-right: none;
-        }
-
-        .credentials strong {
-          display: block;
-          font-size: 22px;
-          line-height: 1.3;
-        }
-
-        .credentials span {
-          display: block;
-          font-size: 13px;
-          color: var(--muted);
-          margin-top: 6px;
-        }
-
-        .section {
-          max-width: 1450px;
-          margin: auto;
-          padding: 90px 6%;
-        }
-
-        .section-heading {
-          max-width: 800px;
-          margin: 0 auto 45px;
-          text-align: center;
-        }
-
-        .website h2 {
-          font-size: clamp(32px, 4vw, 48px);
-          line-height: 1.18;
-          letter-spacing: -1.4px;
-          margin: 0 0 18px;
-        }
-
-        .section-heading h3 {
-          font-size: 25px;
-          font-weight: 400;
-          margin: 0 0 18px;
-        }
-
-        .section-heading p {
-          color: var(--muted);
-          font-size: 17px;
-        }
-
-        .service-grid {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 24px;
-        }
-
-        .service-card {
-          border: 1px solid #e0e5eb;
-          border-top: 4px solid var(--navy);
-          padding: 30px;
-          border-radius: 6px;
-          box-shadow: 0 8px 25px rgba(20,44,73,.05);
-          transition: transform .2s, box-shadow .2s;
-        }
-
-        .service-card:hover {
-          transform: translateY(-5px);
-          box-shadow: 0 14px 35px rgba(20,44,73,.12);
-          border-top-color: var(--red);
-        }
-
-        .service-number {
-          color: var(--red);
-          font-size: 26px;
-          font-weight: 800;
-        }
-
-        .service-card h3 {
-          font-size: 22px;
-          line-height: 1.3;
-          margin: 14px 0;
-        }
-
-        .service-card p {
-          color: var(--muted);
-          font-size: 15px;
-        }
-
-        .service-card ul {
-          list-style: none;
-          padding: 0;
-          margin-top: 22px;
-        }
-
-        .service-card li {
-          padding: 7px 0 7px 22px;
-          position: relative;
-          font-size: 14px;
-          border-bottom: 1px solid #eef1f4;
-        }
-
-        .service-card li:before {
-          content: "✓";
-          color: var(--red);
-          font-weight: bold;
-          position: absolute;
-          left: 0;
-        }
-
-        .about-section {
-          background: var(--gray);
-          padding: 85px 7%;
-        }
-
-        .about-grid {
-          display: grid;
-          grid-template-columns: 1fr 1.3fr;
-          gap: 65px;
-          align-items: center;
-          max-width: 1250px;
-          margin: auto;
-        }
-
-        .portrait {
-          background: #e3e9f0;
-          border-radius: 8px;
-          overflow: hidden;
-        }
-
-        .portrait img {
-          display: block;
-          width: 100%;
-          height: auto;
-        }
-
-        .about-content h3 {
-          font-size: 19px;
-          line-height: 1.5;
-          margin-bottom: 24px;
-        }
-
-        .about-content p {
-          color: var(--muted);
-          font-size: 16px;
-        }
-
-        blockquote {
-          border-left: 4px solid var(--red);
-          padding-left: 20px;
-          margin: 30px 0;
-          font-size: 23px;
-          font-weight: 700;
-          line-height: 1.5;
-        }
-
-        .cash-section {
-          background: var(--navy);
-          color: white;
-          padding: 80px 8%;
-        }
-
-        .cash-section > div {
-          max-width: 850px;
-          margin: auto;
-          text-align: center;
-        }
-
-        .cash-section p {
-          color: #dbe4ee;
-          font-size: 17px;
-        }
-
-        .cash-section .button {
-          margin-top: 20px;
-        }
-
-        .opportunity-grid,
-        .commitment-grid {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 25px;
-        }
-
-        .opportunity-card {
-          background: var(--gray);
-          padding: 35px;
-          border-radius: 7px;
-        }
-
-        .small-label {
-          color: var(--red);
-          font-size: 14px;
-          letter-spacing: 3px;
-          font-weight: 800;
-        }
-
-        .opportunity-card h3 {
-          font-size: 24px;
-          line-height: 1.3;
-        }
-
-        .opportunity-card p,
-        .commitment-grid p {
-          color: var(--muted);
-        }
-
-        .opportunity-card a {
-          color: var(--navy);
-          font-weight: 700;
-          font-size: 14px;
-        }
-
-        .community-section {
-          padding: 100px 8%;
-          color: white;
-          background:
-            linear-gradient(
-              90deg,
-              rgba(12,29,49,.88),
-              rgba(12,29,49,.55)
-            ),
-            url('/ChatGPT%20Image%20Nov%2015%2C%202026%2C%2012_21_04%20AM.png')
-            center / cover no-repeat;
-        }
-
-        .community-content {
-          max-width: 700px;
-        }
-
-        .community-content p {
-          font-size: 18px;
-        }
-
-        .community-tags {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 12px;
-          margin-top: 25px;
-        }
-
-        .community-tags span {
-          border: 1px solid #ffffff80;
-          padding: 9px 16px;
-          border-radius: 4px;
-          font-size: 14px;
-        }
-
-        .commitment-grid {
-          text-align: center;
-        }
-
-        .commitment-grid > div {
-          border-top: 3px solid var(--red);
-          padding: 22px;
-          background: var(--gray);
-          border-radius: 4px;
-        }
-
-        .contact-section {
-          background: var(--navy);
-          padding: 85px 6%;
-          color: white;
-          text-align: center;
-        }
-
-        .contact-section p {
-          color: #dbe4ee;
-          font-size: 18px;
-        }
-
-        .centered {
-          justify-content: center;
-        }
-
-        footer {
-          background: #0c1e33;
-          color: white;
-          padding: 55px 6% 25px;
-        }
-
-        .footer-grid {
-          display: grid;
-          grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
-          gap: 35px;
-          max-width: 1400px;
-          margin: auto;
-        }
-
-        .footer-logo {
-          width: 200px;
-          max-width: 100%;
-        }
-
-        footer h4 {
-          margin: 0 0 18px;
-          font-size: 16px;
-        }
-
-        footer p,
-        footer a {
-          color: #bfcbd8;
-          font-size: 13px;
-        }
-
-        footer a {
-          display: block;
-          margin: 8px 0;
-        }
-
-        footer a:hover {
-          color: white;
-        }
-
-        .footer-bottom {
-          border-top: 1px solid #34465b;
-          margin-top: 35px;
-          padding-top: 25px;
-          text-align: center;
-          color: #a9b8c9;
-          font-size: 12px;
-        }
-
-        @media (max-width: 1150px) {
-          .header {
-            flex-wrap: wrap;
-          }
-
-          nav {
-            order: 3;
-            width: 100%;
-            gap: 18px;
-          }
-
-          .service-grid {
-            grid-template-columns: repeat(2, 1fr);
-          }
-        }
-
-        @media (max-width: 700px) {
-          .header {
-            position: relative;
-            padding: 14px 5%;
-            gap: 12px;
-          }
-
-          .brand img {
-            width: 140px;
-          }
-
-          .header .button {
-            font-size: 12px;
-            padding: 12px;
-          }
-
-          nav {
-            gap: 10px 16px;
-          }
-
-          nav a {
-            font-size: 12px;
-          }
-
-          .hero {
-            min-height: 570px;
-            padding: 65px 6%;
-          }
-
-          .hero h1 {
-            font-size: 47px;
-          }
-
-          .hero p {
-            font-size: 19px;
-          }
-
-          .credentials {
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-            padding: 25px 4%;
-          }
-
-          .credentials > div {
-            border: none;
-            padding: 10px;
-          }
-
-          .credentials strong {
-            font-size: 19px;
-          }
-
-          .section {
-            padding: 60px 5%;
-          }
-
-          .service-grid,
-          .about-grid,
-          .opportunity-grid,
-          .commitment-grid {
-            grid-template-columns: 1fr;
-          }
-
-          .about-grid {
-            gap: 30px;
-          }
-
-          .about-section {
-            padding: 55px 6%;
-          }
-
-          .portrait {
-            max-width: 400px;
-            margin: auto;
-          }
-
-          .service-card {
-            padding: 25px;
-          }
-
-          .footer-grid {
-            grid-template-columns: repeat(2, 1fr);
-            gap: 25px;
-          }
-
-          .footer-logo {
-            width: 150px;
-          }
-
-          .actions .button {
-            width: 100%;
-          }
-        }
-
-        .story-grid, .community-gallery {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 24px;
-          max-width: 1250px;
-          margin: 45px auto 0;
-        }
-        .story-card, .community-gallery figure {
-          margin: 0;
-          overflow: hidden;
-          border-radius: 8px;
-          background: white;
-          color: var(--navy);
-          box-shadow: 0 8px 25px rgba(20,44,73,.09);
-        }
-        .story-card img, .community-gallery img {
-          display: block;
-          width: 100%;
-          height: 340px;
-          object-fit: cover;
-        }
-        .story-card.family-photo img {
-          object-fit: contain;
-          background: #e3e9f0;
-        }
-        .story-card figcaption, .community-gallery figcaption {
-          padding: 20px;
-          font-size: 17px;
-          font-weight: 700;
-        }
-        .story-card figcaption p {
-          font-size: 15px;
-          font-weight: 400;
-          color: var(--muted);
-          margin: 8px 0 0;
-        }
-        .community-content { max-width: 850px; margin: auto; text-align: center; }
-        .community-tags { justify-content: center; }
-        .community-gallery img { height: 280px; }
-        .community-gallery figure:last-child img { object-fit: contain; background: #e3e9f0; }
-        @media (max-width: 700px) {
-          .story-grid, .community-gallery { grid-template-columns: 1fr; }
-          .story-card img { height: 300px; }
-          .community-gallery img { height: 250px; }
-        }
-        /* Typography and readability improvements */
-
-.website {
-  font-size: 20px;
-  --muted: #34465b;
-}
-
-.website nav {
-  gap: 22px;
-}
-
-.website nav a {
-  font-size: 18px;
-  font-weight: 700;
-}
-
-.website .button {
-  font-size: 20px;
-  padding: 17px 26px;
-  font-weight: 700;
-}
-
-.website .credentials span {
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.website .eyebrow,
-.website .small-label {
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-.website .hero .hero-description,
-.website .section-heading p,
-.website .service-card p,
-.website .about-content p,
-.website .cash-section p,
-.website .opportunity-card p,
-.website .commitment-grid p,
-.website .community-content p {
-  font-size: 20px;
-  line-height: 1.7;
-}
-
-.website .service-card li {
-  font-size: 18px;
-}
-
-.website .opportunity-card a,
-.website .community-tags span {
-  font-size: 18px;
-}
-
-.website .contact-section p {
-  font-size: 22px;
-}
-
-.website footer h4 {
-  font-size: 20px;
-}
-
-.website footer p,
-.website footer a {
-  font-size: 18px;
-  color: #e1e8f1;
-  overflow-wrap: anywhere;
-}
-
-.website .footer-bottom {
-  font-size: 15px;
-}
-
-@media (max-width: 1400px) {
-  .website .header {
-    flex-wrap: wrap;
-  }
-
-  .website nav {
-    order: 3;
-    width: 100%;
-  }
-}
-
-@media (max-width: 700px) {
-  .website nav {
-    gap: 12px 16px;
-  }
-
-  .website nav a {
-    font-size: 16px;
-  }
-
-  .website .header .button {
-    font-size: 15px;
-    padding: 12px;
-  }
-
-  .website .button {
-    font-size: 18px;
-  }
-
-  .website .credentials span {
-    font-size: 16px;
-  }
-
-  .website .footer-grid {
-    grid-template-columns: 1fr;
-  }
-}
-/* Buy, Sell and Invest redesign */
-
-.website #search {
-  max-width: none;
-  background: #f8f3eb;
-  padding: 85px 6%;
-}
-
-.website #search .eyebrow {
-  font-size: 20px;
-  color: #8b4935;
-  letter-spacing: 2px;
-}
-
-.website #search .section-heading h2 {
-  font-size: clamp(36px, 4vw, 54px);
-}
-
-.website .opportunity-grid {
-  max-width: 1400px;
-  margin: auto;
-  gap: 28px;
-}
-
-.website .opportunity-card {
-  --accent: #245d78;
-  --surface: #eaf4fa;
-  background: var(--surface);
-  padding: 0 28px 30px;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 12px 30px rgba(20,44,73,.12);
-  display: flex;
-  flex-direction: column;
-  transition: transform .25s;
-}
-
-.website .opportunity-card:hover {
-  transform: translateY(-6px);
-}
-
-.website .opportunity-card:nth-child(2) {
-  --accent: #994b32;
-  --surface: #faeee4;
-}
-
-.website .opportunity-card:nth-child(3) {
-  --accent: #35634c;
-  --surface: #e9f1e7;
-}
-
-.website .opportunity-card::before {
-  content: "";
-  display: block;
-  height: 260px;
-  margin: 0 -28px 25px;
-  background-position: center;
-  background-size: cover;
-}
-
-.website .opportunity-card:nth-child(1)::before {
-  background-image: url('/home-buying.webp');
-}
-
-.website .opportunity-card:nth-child(2)::before {
-  background-image: url('/home-selling.webp');
-}
-
-.website .opportunity-card:nth-child(3)::before {
-  background-image: url('/investment-properties.webp');
-}
-
-.website .opportunity-card .small-label {
-  color: var(--accent);
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-.website .opportunity-card h3 {
-  font-size: 30px;
-  line-height: 1.2;
-  margin: 14px 0;
-}
-
-.website .opportunity-card p {
-  font-size: 20px;
-  color: #34434b;
-  line-height: 1.6;
-  flex-grow: 1;
-}
-
-.website .opportunity-card a {
-  display: block;
-  background: var(--accent);
-  color: white;
-  padding: 16px 20px;
-  border-radius: 9px;
-  font-size: 18px;
-  text-align: center;
-  margin-top: 20px;
-}
-
-@media (max-width: 950px) {
-  .website .opportunity-grid {
-    grid-template-columns: 1fr;
-    max-width: 600px;
-  }
-}
-
-@media (max-width: 700px) {
-  .website #search {
-    padding: 55px 5%;
-  }
-
-  .website .opportunity-card::before {
-    height: 230px;
-  }
-}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0}
+.website{--ink:#181818;--ivory:#f6f2eb;--red:#c91b25;--navy:#142c49;--muted:#454545;background:white;color:var(--ink);font:18px/1.7 Arial,Helvetica,sans-serif}
+.website a{text-decoration:none;color:inherit}.website a:focus-visible{outline:3px solid #c88a48;outline-offset:5px}.website section,.website article{scroll-margin-top:110px}.website h1,.website h2,.website h3,.credentials strong{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.13;letter-spacing:-.025em}.website h2{font-size:clamp(38px,4.5vw,68px);margin:0 0 22px}.website h3{font-size:30px;margin:12px 0}.website p{margin:0 0 18px}.website img{display:block;max-width:100%}
+.header{background:#181818;color:white;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:22px 4%;position:sticky;top:0;z-index:20}.brand img{width:180px}.header nav{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}.header nav a{font-size:16px;font-weight:600;white-space:nowrap}.header nav a:hover{color:#efb5ad}.button{display:inline-flex;align-items:center;justify-content:center;padding:16px 25px;font-size:17px;font-weight:700;line-height:1.35;text-align:center;border:1px solid transparent;transition:background .2s,transform .2s}.website .red{background:var(--red);color:white}.website .white{background:var(--ivory);color:#181818}.website .navy{background:#181818;color:white}.website .outline{border-color:white;color:white;background:transparent}.button:hover{transform:translateY(-2px)}.actions{display:flex;gap:15px;flex-wrap:wrap;margin-top:30px}.centered{justify-content:center}
+.hero{min-height:clamp(650px,83vh,950px);display:flex;align-items:center;padding:95px 8%;color:white;background:linear-gradient(90deg,rgba(0,0,0,.76),rgba(0,0,0,.13)),url('/ChatGPT%20Image%20Nov%2015%2C%202026%2C%2012_21_04%20AM.png') center/cover no-repeat}.hero-content{max-width:850px}.hero h1{font-size:clamp(58px,7.2vw,108px);margin:18px 0 26px}.hero p{font-size:24px;max-width:670px}.hero .hero-description{font-size:19px;max-width:600px;color:#f3eee7}.eyebrow,.small-label{display:inline-block;font-size:15px;letter-spacing:2.5px;font-weight:700;color:#9b302c;margin-bottom:16px}.light{color:#f2e5d6}
+.credentials{display:grid;grid-template-columns:repeat(4,1fr);padding:44px 5%;background:var(--ivory);text-align:center}.credentials>div{padding:12px 20px;border-right:1px solid #d6cec3}.credentials>div:last-child{border:0}.credentials strong{display:block;font-size:clamp(24px,2.5vw,36px)}.credentials span{display:block;font-size:16px;margin-top:9px;color:var(--muted)}
+.section{padding:95px 6%;max-width:1600px;margin:auto}.section-heading{max-width:850px;margin:0 auto 48px;text-align:center}.section-heading p{font-size:20px;color:var(--muted)}.section-heading h3{font-size:30px}
+#search{max-width:none;background:#f8f3eb}.opportunity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;max-width:1500px;margin:auto}.opportunity-card{--accent:#245d78;--surface:#eaf4fa;background:var(--surface);padding:0 28px 30px;border-radius:18px;overflow:hidden;box-shadow:0 12px 30px #142c491a;display:flex;flex-direction:column;transition:transform .25s}.opportunity-card:hover{transform:translateY(-5px)}.opportunity-card:nth-child(2){--accent:#994b32;--surface:#faeee4}.opportunity-card:nth-child(3){--accent:#35634c;--surface:#e9f1e7}.opportunity-card:before{content:'';height:clamp(260px,25vw,390px);margin:0 -28px 25px;background-position:center;background-size:cover}.opportunity-card:nth-child(1):before{background-image:url('/home-buying.webp')}.opportunity-card:nth-child(2):before{background-image:url('/home-selling.webp')}.opportunity-card:nth-child(3):before{background-image:url('/investment-properties.webp')}.opportunity-card .small-label{color:var(--accent);font-size:23px}.opportunity-card p{flex-grow:1;color:#34434b}.opportunity-card a{background:var(--accent);color:white;padding:16px;text-align:center;border-radius:8px;font-weight:700;margin-top:12px}
+.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}.service-card{padding:32px;background:var(--ivory);border-top:1px solid #b7aa9b}.service-card:nth-child(n+3){background:white;border-top:1px solid #cfc5b7}.service-photo{width:100%;height:clamp(250px,28vw,430px);object-fit:cover;margin-bottom:24px}.service-number{color:#9b302c;font-size:18px;font-weight:700;letter-spacing:2px}.service-card p{color:var(--muted)}.service-card ul{padding-left:20px;margin:15px 0 0}.service-card li{padding:4px 0;font-size:17px}
+.about-section{background:#181818;color:white;padding:95px 7%}.about-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:65px;align-items:center;max-width:1450px;margin:auto}.portrait img{width:100%;height:auto}.about-content .eyebrow{color:#e8c8ad}.about-content p{color:#eee9e2}.about-content h3{font-size:26px;color:#e8c8ad}.about-content .navy{background:var(--ivory);color:#181818}blockquote{font:italic 30px/1.4 Georgia,serif;border-left:2px solid #d6aa82;margin:30px 0;padding-left:22px}.story-grid,.community-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:1450px;margin:55px auto 0}.story-card,.community-gallery figure{margin:0;background:var(--ivory);color:#181818;overflow:hidden}.story-card img,.community-gallery img{width:100%;height:clamp(290px,34vw,490px);object-fit:cover}.story-card.family-photo img,.community-gallery figure:last-child img{object-fit:contain;background:#e6ded2}.story-card figcaption,.community-gallery figcaption{padding:24px;font-size:18px}.story-card figcaption strong{font:26px/1.2 Georgia,serif}.story-card figcaption p{margin:12px 0 0;color:var(--muted)}
+.community-section{padding:95px 7%;background:var(--ivory);color:#181818}.community-content{max-width:900px;margin:auto;text-align:center}.community-content .light{color:#9b302c}.community-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:25px}.community-tags span{border:1px solid #c6b9a9;padding:8px 15px;font-size:16px}.community-gallery figure{background:white}.cash-section{padding:85px 7%;background:#242424;color:white}.cash-section>div{max-width:1000px;margin:auto;text-align:center}.cash-section p{color:#eee9e2}.cash-benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:left;margin:30px auto}.cash-benefits span{border-bottom:1px solid #777;padding:10px}.cash-section .button{margin-top:15px}.commitment-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:center}.commitment-grid>div{border-top:1px solid #b7aa9b;padding:25px 10px}.contact-section{background:var(--ivory);padding:85px 6%;text-align:center}.contact-section .light{color:#9b302c}.contact-section .white{background:#181818;color:white}.contact-section .outline{color:#181818;border-color:#181818}.contact-section p{font-size:22px}
+footer{background:#181818;color:white;padding:60px 6% 25px}.footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.2fr;gap:35px;max-width:1450px;margin:auto}.footer-logo{width:200px}footer h4{font-size:19px;margin:0 0 18px}footer p,footer a{font-size:16px;color:#eee9e2;overflow-wrap:anywhere}footer a{display:block;margin:8px 0}.footer-bottom{border-top:1px solid #555;margin-top:35px;padding-top:25px;text-align:center;font-size:14px;color:#ddd}
+@media(max-width:1250px){.header{flex-wrap:wrap}.header nav{order:3;width:100%}.website section,.website article{scroll-margin-top:170px}}@media(max-width:950px){.opportunity-grid{grid-template-columns:1fr;max-width:650px}.about-grid{grid-template-columns:1fr;gap:35px}.portrait{max-width:600px;margin:auto}.footer-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){.header{position:relative;padding:18px 5%;gap:12px}.brand img{width:135px}.header .button{font-size:14px;padding:12px}.header nav{gap:10px 16px}.header nav a{font-size:15px}.hero{min-height:650px;padding:65px 6%;background-position:60% center}.hero h1{font-size:clamp(46px,10vw,68px)}.hero p{font-size:20px}.actions .button{width:100%}.credentials{grid-template-columns:repeat(2,1fr);padding:25px 3%;gap:15px}.credentials>div{border:0;padding:10px}.section,.about-section,.community-section,.cash-section,.contact-section{padding:60px 5%}.service-grid,.story-grid,.community-gallery,.commitment-grid,.cash-benefits,.footer-grid{grid-template-columns:1fr}.service-card{padding:24px}.story-card img,.community-gallery img{height:300px}.website section,.website article{scroll-margin-top:15px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.website *{transition:none!important}}
       `}</style>
     </main>
   );
 }
+
+
+
