@@ -470,6 +470,20 @@ footer{background:#181818;color:white;padding:60px 6% 25px}.footer-grid{display:
       `}</style>
     </main>
   );
+.website .opportunity-card:nth-child(n) {
+  --accent: #142c49;
+  --surface: #f5f1e9;
+  background: #f5f1e9;
+}
+
+.website .opportunity-card .small-label {
+  color: #142c49;
+}
+
+.website .opportunity-card a {
+  background: #142c49;
+  color: #ffffff;
+}
 }
 
 
