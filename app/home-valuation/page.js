@@ -1,5 +1,45 @@
 
+"use client";
+
+import { useState } from "react";
+
 export default function HomeValuation() {
+  const [status, setStatus] = useState("idle");
+  const [error, setError] = useState("");
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    if (status === "loading") return;
+
+    const form = event.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+
+    setStatus("loading");
+    setError("");
+
+    try {
+      const response = await fetch("/api/valuation", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || "Please try again.");
+      }
+
+      form.reset();
+      setStatus("success");
+    } catch (err) {
+      setError(err.message || "Unable to submit your request.");
+      setStatus("error");
+    }
+  }
+
   const inputStyle = {
     width: "100%",
     padding: "15px",
@@ -60,78 +100,135 @@ export default function HomeValuation() {
         borderRadius: "12px",
         boxShadow: "0 4px 20px rgba(0,0,0,0.08)"
       }}>
-        <h2>Get Your Free Home Valuation</h2>
-        <p style={{ lineHeight: "1.7" }}>
-          Receive a personalized home valuation based
-          on your property's features, recent sales,
-          and current market conditions.
-          No cost. No obligation.
-        </p>
-
-        <form>
-          <label>Property Address</label>
-          <input
-            name="address"
-            placeholder="Enter your property address"
-            style={inputStyle}
-            required
-          />
-
-          <label>Full Name</label>
-          <input
-            name="name"
-            placeholder="Your full name"
-            style={inputStyle}
-            required
-          />
-
-          <label>Email Address</label>
-          <input
-            name="email"
-            type="email"
-            placeholder="Your email address"
-            style={inputStyle}
-            required
-          />
-
-          <label>Phone Number</label>
-          <input
-            name="phone"
-            type="tel"
-            placeholder="Your phone number"
-            style={inputStyle}
-          />
-
-          <label>When are you thinking about selling?</label>
-          <select name="timeline" style={inputStyle}>
-            <option>Just curious</option>
-            <option>Within 30 days</option>
-            <option>1–3 months</option>
-            <option>3–6 months</option>
-            <option>6 months or longer</option>
-          </select>
-
-          <button type="button" disabled style={{
-            width: "100%",
-            padding: "18px",
-            background: "#142c49",
-            color: "white",
-            border: "none",
-            borderRadius: "6px",
-            fontSize: "18px",
-            fontWeight: "bold"
+        {status === "success" ? (
+          <div role="status" style={{
+            textAlign: "center",
+            padding: "30px 0"
           }}>
-            Get My Home Valuation
-          </button>
-        </form>
+            <h2>Thank You!</h2>
+            <p style={{ lineHeight: "1.7" }}>
+              Your home valuation request has been received.
+              I look forward to connecting with you and helping
+              you understand what your home is worth.
+            </p>
+            <p>— Mauricio Roque</p>
+            <a href="/" style={{
+              display: "inline-block",
+              background: "#142c49",
+              color: "white",
+              padding: "15px 25px",
+              borderRadius: "6px",
+              textDecoration: "none"
+            }}>
+              Return to Homepage
+            </a>
+          </div>
+        ) : (
+          <>
+            <h2>Get Your Free Home Valuation</h2>
+            <p style={{ lineHeight: "1.7" }}>
+              Receive a personalized home valuation based
+              on your property's features, recent sales,
+              and current market conditions.
+              No cost. No obligation.
+            </p>
 
-        <p style={{
-          textAlign: "center",
-          fontSize: "13px",
-          color: "#667085"
-        }}>
-          Online requests coming soon.
-        </p>
+            <form onSubmit={handleSubmit}>
+              <label htmlFor="address">Property Address</label>
+              <input
+                id="address"
+                name="address"
+                placeholder="Enter your property address"
+                style={inputStyle}
+                maxLength={300}
+                required
+              />
+
+              <label htmlFor="name">Full Name</label>
+              <input
+                id="name"
+                name="name"
+                placeholder="Your full name"
+                style={inputStyle}
+                maxLength={150}
+                required
+              />
+
+              <label htmlFor="email">Email Address</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="Your email address"
+                style={inputStyle}
+                maxLength={254}
+                required
+              />
+
+              <label htmlFor="phone">Phone Number</label>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                placeholder="Your phone number"
+                style={inputStyle}
+                maxLength={40}
+              />
+
+              <label htmlFor="timeline">
+                When are you thinking about selling?
+              </label>
+              <select
+                id="timeline"
+                name="timeline"
+                style={inputStyle}
+              >
+                <option>Just curious</option>
+                <option>Within 30 days</option>
+                <option>1–3 months</option>
+                <option>3–6 months</option>
+                <option>6 months or longer</option>
+              </select>
+
+              {error && (
+                <p role="alert" style={{ color: "#b42318" }}>
+                  {error}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                disabled={status === "loading"}
+                style={{
+                  width: "100%",
+                  padding: "18px",
+                  background: "#142c49",
+                  color: "white",
+                  border: "none",
+                  borderRadius: "6px",
+                  fontSize: "18px",
+                  fontWeight: "bold",
+                  cursor: status === "loading" ? "wait" : "pointer",
+                  opacity: status === "loading" ? 0.7 : 1
+                }}
+              >
+                {status === "loading"
+                  ? "Submitting..."
+                  : "Get My Home Valuation"}
+              </button>
+            </form>
+
+            <p style={{
+              textAlign: "center",
+              fontSize: "13px",
+              color: "#667085"
+            }}>
+              By submitting this form, you agree to be
+              contacted regarding your home valuation request.
+              No cost. No obligation.
+            </p>
+          </>
+        )}
       </section>
 
       <footer style={{
