@@ -100,7 +100,7 @@ export default function Home() {
         <nav>
           <a href="/">Home</a>
           <a href="#sell">Sell Your Home</a>
-          <a href="#search">Search Homes</a>
+          <a href="/search-homes">Search Homes</a>
           <a href="#multifamily">Invest</a>
           <a href="#about">About</a>
           <a href="#community">Explore Tustin</a>
@@ -140,7 +140,7 @@ export default function Home() {
               What's My Home Worth?
             </a>
 
-            <a href="#search" className="button outline">
+            <a href="/search-homes" className="button outline">
               Search Homes
             </a>
           </div>
