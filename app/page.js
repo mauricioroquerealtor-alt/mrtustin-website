@@ -100,7 +100,7 @@ export default function Home() {
         <nav>
           <a href="/">Home</a>
           <a href="#sell">Sell Your Home</a>
-          <a href="/search-homes">Search Homes</a>
+         <a href="/featured-properties">Featured Properties</a>
           <a href="#multifamily">Invest</a>
           <a href="#about">About</a>
           <a href="#community">Explore Tustin</a>
