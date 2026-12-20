@@ -312,6 +312,125 @@ export default function Home() {
           </figure>
         </div>
       </section>
+                      <section id="reviews" style={{
+        background: "#f5f1e9",
+        padding: "80px 6%",
+        color: "#142c49",
+        textAlign: "center"
+      }}>
+        <span className="eyebrow">CLIENT TESTIMONIALS</span>
+
+        <h2 style={{
+          fontFamily: "Georgia, serif",
+          fontSize: "clamp(36px, 5vw, 56px)",
+          margin: "20px 0"
+        }}>
+          Real Clients. Real Experiences.
+        </h2>
+
+        <p style={{ fontSize: "20px", marginBottom: "40px" }}>
+          What my clients say about working with me.
+        </p>
+
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
+          gap: "24px",
+          maxWidth: "1200px",
+          margin: "0 auto"
+        }}>
+          {[
+            {
+              name: "Angie Hernandez",
+              excerpt: "He helped us list our home and was able to sell well above asking price in less than 3 days.",
+              review: "Mauricio helped us purchase our first home. The scariest, yet most exciting feeling ever. But thanks to the help and guidance from Mauricio and his amazing team, it was a smooth experience. We were so happy with how well his team worked with us the for the purchase of our first home ever, that we decided to work with him again. He helped us list our home and was able to sell well above asking price in less than 3 days. He then helped us with the purchase of our second home, which was also a smooth process. We are so grateful for the time and patience Mauricio and his team had to help us find the new home we needed."
+            },
+            {
+              name: "Alex Cua",
+              excerpt: "By the time I actually met him in person, he felt more like family than a stranger.",
+              review: "I could not recommend Mr. Tustin Real Estate more. He helped me and my wife achieve our goal of becoming home owners. I started watching his social media stories before I even met him. His stories were so insightful and entertaining, especially as someone who was preparing to buy a home. By the time I actually met him in person, he felt more like family than a stranger. He has so much knowledge and experience in real estate and it really shows in his explanations and actions. I really believe he made our home buying experience an easy one. You can be sure that we’ll be reaching out to Mr. Tustin Real Estate if we ever look to buy again."
+            },
+            {
+              name: "Micah Hillis",
+              excerpt: "He isn't a good agent, he is a great agent!",
+              review: "Mauricio helped my wife and I find our first home. I've recommended him to all of our friends. He isn't a good agent, he is a great agent! Seriously, don't mess around with part time agents or friends of friends. You're wasting time. We found a home we didn't think we could find. He did so much behind the scenes work. He is strategic and negotiated an amazing closing. He is very gifted and professional, but not in a cold way. He is warm and friendly and helped us manage some of the emotional roller coaster that home buying can be. Can't say enough about the experience with Mr. Tustin. Thank you. This home will be in our family forever and that would not have happened without you."
+            },
+            {
+              name: "Dennis Nolasco",
+              excerpt: "He is passionate about helping people find the house that’s best for them.",
+              review: "Mauricio was very patient, kind, extremely knowledgeable about houses, neighborhoods, and really took it upon himself to learn what we wanted, needed, and could afford. He is passionate about helping people find the house that’s best for them. I am glad to say he is now my friend after we have concluded the business part of things. I highly recommend him for anyone!"
+            }
+          ].map((review) => (
+            <article key={review.name} style={{
+              background: "#ffffff",
+              padding: "35px",
+              textAlign: "left",
+              border: "1px solid #e3ded5",
+              boxShadow: "0 8px 25px rgba(0,0,0,0.04)"
+            }}>
+              <div style={{
+                color: "#b38b40",
+                fontSize: "25px",
+                letterSpacing: "4px"
+              }} aria-label="5 out of 5 stars">
+                ★★★★★
+              </div>
+
+              <p style={{
+                fontFamily: "Georgia, serif",
+                fontSize: "24px",
+                lineHeight: "1.5",
+                margin: "24px 0"
+              }}>
+                “{review.excerpt}”
+              </p>
+
+              <strong style={{ fontSize: "19px" }}>
+                {review.name}
+              </strong>
+
+              <p style={{
+                fontSize: "15px",
+                color: "#555555",
+                margin: "6px 0 20px"
+              }}>
+                Google Review
+              </p>
+
+              <details>
+                <summary style={{
+                  cursor: "pointer",
+                  fontWeight: "600",
+                  fontSize: "16px"
+                }}>
+                  Read full review
+                </summary>
+                <p style={{
+                  fontSize: "17px",
+                  lineHeight: "1.8",
+                  marginTop: "18px"
+                }}>
+                  {review.review}
+                </p>
+              </details>
+            </article>
+          ))}
+        </div>
+
+        <a
+          href="https://maps.app.goo.gl/UTnog8ktc3YWRscs8"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="button navy"
+          style={{
+            display: "inline-block",
+            marginTop: "40px"
+          }}
+        >
+          Read All Google Reviews
+        </a>
+      </section>
+
 
       <section id="community" className="community-section">
         <div className="community-content">
